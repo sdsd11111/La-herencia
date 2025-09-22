@@ -1,11 +1,20 @@
 import { NextApiRequest, NextApiResponse } from 'next';
+import fs from 'fs';
+import path from 'path';
 
-// Mock database for demonstration purposes
-let dishes = [
-  { id: 1, title: 'Plato 1', description: 'Descripción del plato 1', price: 10, image: '' },
-  { id: 2, title: 'Plato 2', description: 'Descripción del plato 2', price: 12, image: '' },
-  { id: 3, title: 'Plato 3', description: 'Descripción del plato 3', price: 15, image: '' },
-];
+const dataFilePath = path.join(process.cwd(), 'data/dishes.json');
+
+const readDishesFromFile = (): any[] => {
+  if (!fs.existsSync(dataFilePath)) {
+    fs.writeFileSync(dataFilePath, JSON.stringify([]));
+  }
+  const fileContent = fs.readFileSync(dataFilePath, 'utf-8');
+  return JSON.parse(fileContent);
+};
+
+const writeDishesToFile = (dishes: any[]) => {
+  fs.writeFileSync(dataFilePath, JSON.stringify(dishes, null, 2));
+};
 
 const getAbsoluteUrl = (req: NextApiRequest, relativePath: string) => {
   const protocol = req.headers['x-forwarded-proto'] || 'http';
@@ -14,6 +23,8 @@ const getAbsoluteUrl = (req: NextApiRequest, relativePath: string) => {
 };
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
+  let dishes = readDishesFromFile();
+
   if (req.method === 'GET') {
     const updatedDishes = dishes.map((dish) => {
       if (dish.image && !dish.image.startsWith('http')) {
@@ -25,6 +36,7 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
   } else if (req.method === 'POST') {
     const newDish = { id: Date.now(), ...req.body };
     dishes.push(newDish);
+    writeDishesToFile(dishes);
     res.status(201).json(newDish);
   } else if (req.method === 'PUT') {
     const { id, ...updatedDish } = req.body;
@@ -37,10 +49,12 @@ export default function handler(req: NextApiRequest, res: NextApiResponse) {
       }
       return dish;
     });
+    writeDishesToFile(dishes);
     res.status(200).json({ message: 'Dish updated' });
   } else if (req.method === 'DELETE') {
     const { id } = req.body;
     dishes = dishes.filter((dish) => dish.id !== id);
+    writeDishesToFile(dishes);
     res.status(200).json({ message: 'Dish deleted' });
   } else {
     res.setHeader('Allow', ['GET', 'POST', 'PUT', 'DELETE']);

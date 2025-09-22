@@ -1,43 +1,39 @@
-declare module 'formidable';
-
 import { NextApiRequest, NextApiResponse } from 'next';
 import fs from 'fs';
 import path from 'path';
-import formidable from 'formidable';
 
 export const config = {
   api: {
-    bodyParser: false,
+    bodyParser: true,
   },
 };
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method === 'POST') {
-    const form = new formidable.IncomingForm();
-    const uploadDir = path.join(process.cwd(), 'public/uploads');
+    try {
+      const { file, title } = req.body;
+      const formattedTitle = title.replace(/\s+/g, '-').toLowerCase();
+      const uploadDir = path.join(process.cwd(), 'public/uqloads');
 
-    // Ensure the upload directory exists
-    if (!fs.existsSync(uploadDir)) {
-      fs.mkdirSync(uploadDir, { recursive: true });
-    }
-
-    form.uploadDir = uploadDir;
-    form.keepExtensions = true;
-
-    form.parse(req, (err, fields, files) => {
-      if (err) {
-        res.status(500).json({ error: 'Error uploading file' });
-        return;
+      // Ensure the upload directory exists
+      if (!fs.existsSync(uploadDir)) {
+        fs.mkdirSync(uploadDir, { recursive: true });
       }
 
-      const file = files.file;
-      const filePath = path.join('/uploads', path.basename(file.filepath));
-      const absoluteUrl = `${req.headers['x-forwarded-proto'] || 'http'}://${req.headers.host}${filePath}`;
+      const filePath = path.join(uploadDir, `${formattedTitle}.jpg`);
 
-      res.status(200).json({ imageUrl: absoluteUrl });
-    });
+      // Convert base64 file to Buffer and save locally
+      const buffer = Buffer.from(file, 'base64');
+      fs.writeFileSync(filePath, buffer);
+
+      const relativePath = `/uqloads/${formattedTitle}.jpg`;
+
+      res.status(200).json({ imagePath: relativePath });
+    } catch (error) {
+      console.error('Error uploading file:', error);
+      res.status(500).json({ error: 'Error uploading file' });
+    }
   } else {
-    res.setHeader('Allow', ['POST']);
-    res.status(405).end(`Method ${req.method} Not Allowed`);
+    res.status(405).json({ error: 'Method not allowed' });
   }
 }

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 
+
 interface Dish {
   id: number;
   title: string;
@@ -62,27 +63,31 @@ const Dashboard: React.FC = () => {
 
   const handleImageUpload = async (id: number, file: File | null) => {
     if (file) {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('upload_preset', 'your_upload_preset'); // Replace with your Cloudinary upload preset
+      const dish = dishes.find((dish) => dish.id === id);
+      if (dish) {
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const base64File = reader.result?.toString().split(',')[1];
+          const response = await fetch('/api/upload', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ file: base64File, title: dish.title }),
+          });
+          const data = await response.json();
 
-      const response = await fetch('https://api.cloudinary.com/v1_1/your_cloud_name/image/upload', {
-        method: 'POST',
-        body: formData,
-      });
+          // Update the backend with the new image URL
+          await fetch('/api/dishes', {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, image: data.imagePath }),
+          });
 
-      const data = await response.json();
-
-      // Update the backend with the new image URL
-      await fetch('/api/dishes', {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ id, image: data.secure_url }),
-      });
-
-      setDishes(
-        dishes.map((dish) => (dish.id === id ? { ...dish, image: data.secure_url } : dish))
-      );
+          setDishes(
+            dishes.map((dish) => (dish.id === id ? { ...dish, image: data.imagePath } : dish))
+          );
+        };
+        reader.readAsDataURL(file);
+      }
     }
   };
 
@@ -107,6 +112,7 @@ const Dashboard: React.FC = () => {
       >
         Agregar Plato
       </button>
+      <button className="mt-4 bg-[#566c31] text-white font-bold px-8 py-4 rounded-lg shadow-lg hover:scale-110 transition-transform">Pide el plato del ¡Día!</button>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {dishes.map((dish) => (
           <div key={dish.id} className="p-4 border rounded-md bg-white shadow-md">

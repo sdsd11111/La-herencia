@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1758572340315,
+    "title": "Canasta de Parmesano con Camarones",
+    "description": "Incluye entrada de canasta de parmesano, plato principal de medallón de lomo o cordón bleu, guarnición y carlota de limón de postre.",
+    "price": 16,
+    "image": "http://localhost:3000/uqloads/canasta-de-parmesano-con-camarones.jpg",
+    "active": true
+  },
+  {
+    "id": 1758572376411,
+    "title": "Solomillo de Pavo Glaseado",
+    "description": "Entrada de crujiente de trigo con pollo, plato principal de solomillo de pavo o ballotina de cerdo, guarnición y postre de carlota de limón.",
+    "price": 17.5,
+    "image": "http://localhost:3000/uqloads/solomillo-de-pavo-glaseado.jpg",
+    "active": true
+  },
+  {
+    "id": 1758572420811,
+    "title": "Lomo de Cerdo y Medallón de Pollo",
+    "description": "Entrada de brocheta de camarón, plato principal de lomo de cerdo o medallón de pollo, guarnición y postre de cheesecake de frutos rojos.",
+    "price": 18.5,
+    "image": "http://localhost:3000/uqloads/lomo-de-cerdo-y-medallón-de-pollo.jpg",
+    "active": true
+  },
+  {
+    "id": 1758573593595,
+    "title": "Lasaña Mixta",
+    "description": "Lasaña mixta con pan de ajo, ensalada y postre de cheesecake.",
+    "price": 14.5,
+    "image": "http://localhost:3000/uqloads/lasaña-mixta.jpg",
+    "active": true
+  },
+  {
+    "id": 1758573725916,
+    "title": "Medallón de Pollo en Salsa de Zetas",
+    "description": "Medallón de pollo en salsa de zetas, con guarnición de papa salteada, arroz y postre de cheesecake de maracuyá.",
+    "price": 16,
+    "image": "http://localhost:3000/uqloads/medallón-de-pollo-en-salsa-de-zetas.jpg",
+    "active": true
+  },
+  {
+    "id": 1758573806459,
+    "title": "Pechuga Gratinada",
+    "description": "Pechuga gratinada en salsa de champiñones con papas fritas, ensalada, postre de cheesecake de maracuyá y bebida.",
+    "price": 13,
+    "image": "http://localhost:3000/uqloads/pechuga-gratinada.jpg",
+    "active": true
+  },
+  {
+    "id": 1758574087931,
+    "title": "Hamburguesa La Herencia",
+    "description": "Hamburguesa \"La Herencia\" con papas fritas, postre de cheesecake de maracuyá y bebida.",
+    "price": 11.5,
+    "image": "http://localhost:3000/uqloads/hamburguesa-la-herencia.jpg",
+    "active": true
+  }
+]

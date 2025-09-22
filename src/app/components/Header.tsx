@@ -20,11 +20,6 @@ const Header: React.FC = () => {
             <li><a href="#contacto" className="hover:underline">Contacto</a></li>
           </ul>
         </nav>
-
-        {/* Reservation Button */}
-        <button className="bg-white text-olive-700 font-semibold px-4 py-2 rounded-md shadow-md hover:bg-olive-600 hover:text-white">
-          Reserva ¡Aquí!
-        </button>
       </div>
     </header>
   );
