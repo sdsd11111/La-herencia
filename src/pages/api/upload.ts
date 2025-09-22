@@ -1,3 +1,5 @@
+declare module 'formidable';
+
 import { NextApiRequest, NextApiResponse } from 'next';
 import fs from 'fs';
 import path from 'path';
@@ -28,7 +30,7 @@ export default async function handler(req: NextApiRequest, res: NextApiResponse)
         return;
       }
 
-      const file = files.file as formidable.File;
+      const file = files.file;
       const filePath = path.join('/uploads', path.basename(file.filepath));
       const absoluteUrl = `${req.headers['x-forwarded-proto'] || 'http'}://${req.headers.host}${filePath}`;
 
