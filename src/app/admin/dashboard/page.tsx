@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import Image from 'next/image';
 
 interface Dish {
   id: number;
@@ -135,9 +136,11 @@ const Dashboard: React.FC = () => {
               className="w-full p-2 border rounded-md mb-2"
             />
             {dish.image && (
-              <img
+              <Image
                 src={dish.image}
                 alt="Previsualización"
+                width={800}
+                height={600}
                 className="w-full h-48 object-cover rounded-md mb-2"
               />
             )}

@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import Slider from 'react-slick';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
+import Image from 'next/image';
 
 interface Dish {
   id: number;
@@ -55,7 +56,7 @@ const Hero: React.FC = () => {
             {dishes.map((dish) => (
               <div key={dish.id} className="p-4">
                 <div className="bg-white text-black p-6 rounded-lg shadow-lg">
-                  {dish.image && <img src={dish.image} alt={dish.title} className="w-full h-64 object-cover rounded-lg mb-4" />}
+                  {dish.image && <Image src={dish.image} alt={dish.title} width={800} height={600} className="w-full h-64 object-cover rounded-lg mb-4" />}
                   <h3 className="text-2xl font-bold mb-2">{dish.title}</h3>
                   <p className="text-lg mb-2">{dish.description}</p>
                   <p className="text-xl font-bold">${dish.price.toFixed(2)}</p>
