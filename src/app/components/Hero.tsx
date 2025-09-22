@@ -36,10 +36,11 @@ const Hero: React.FC = () => {
 
   const settings = {
     dots: true,
-    infinite: true,
+    infinite: dishes.length > 1,
     speed: 500,
     slidesToShow: 1,
     slidesToScroll: 1,
+    arrows: dishes.length > 1,
   };
 
   return (
