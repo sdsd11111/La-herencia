@@ -1,4 +1,6 @@
 declare module 'formidable' {
+  import { IncomingMessage } from 'http';
+
   export interface File {
     size: number;
     filepath: string;
@@ -11,7 +13,7 @@ declare module 'formidable' {
   export interface IncomingForm {
     uploadDir: string;
     keepExtensions: boolean;
-    parse(req: any, callback: (err: any, fields: any, files: { [key: string]: File }) => void): void;
+    parse(req: IncomingMessage, callback: (err: Error | null, fields: Record<string, string>, files: Record<string, File>) => void): void;
   }
 
   const formidable: {
